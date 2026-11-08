@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+body { width: 300px; margin: 0; font: 13px/1.4 system-ui, -apple-system, sans-serif; color: #0f1111; background: #f5f7f7; }
+
+header { padding: 14px 16px 12px; background: #232f3e; color: #fff; }
+h1 { font-size: 15px; margin: 0; }
+#stats { margin: 3px 0 0; font-size: 12px; color: #c8d1da; }
+
+section {
+  margin: 10px; padding: 10px 12px; background: #fff; border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+  animation: rise .25s ease-out both;
+}
+section:nth-of-type(2) { animation-delay: .04s; }
+section:nth-of-type(3) { animation-delay: .08s; }
+section:nth-of-type(4) { animation-delay: .12s; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+
+h2 { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: #6f7373; margin: 0 0 6px; }
+.hint { margin: 6px 0 0; font-size: 11px; color: #6f7373; }
+em { color: #8a8f8f; font-style: normal; }
+
+.field, .sw { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; cursor: pointer; }
+.field input {
+  width: 92px; padding: 5px 8px; border: 1px solid #d5d9d9; border-radius: 8px; font: inherit; text-align: right;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field input:focus { outline: none; border-color: #007185; box-shadow: 0 0 0 3px rgba(0, 113, 133, .15); }
+
+/* toggle switch */
+.sw input { position: absolute; opacity: 0; pointer-events: none; }
+.sw i { position: relative; flex: none; width: 34px; height: 20px; border-radius: 999px; background: #d5d9d9; transition: background-color .2s; }
+.sw i::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s cubic-bezier(.2, .8, .2, 1);
+}
+.sw input:checked + i { background: #067d62; }
+.sw input:checked + i::after { transform: translateX(14px); }
+.sw input:focus-visible + i { box-shadow: 0 0 0 3px rgba(0, 113, 133, .3); }
+
+/* segmented control */
+.seg { display: flex; padding: 3px; gap: 3px; background: #f0f2f2; border-radius: 10px; }
+.seg label { flex: 1; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span { display: block; padding: 6px 0; text-align: center; border-radius: 8px; font-weight: 600; color: #565959; transition: background-color .15s, color .15s, box-shadow .15s; }
+.seg input:checked + span { background: #fff; color: #0f1111; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.seg input:focus-visible + span { outline: 2px solid #007185; }
+
+@media (prefers-reduced-motion: reduce) { section { animation: none; } }

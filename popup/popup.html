@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Amazon Research Helper</h1>
+    <p id="stats">Loading…</p>
+  </header>
+
+  <section>
+    <h2>Bought in past month</h2>
+    <label class="sw"><span>Highlight products</span><input type="checkbox" data-f="bought" data-k="enabled"><i></i></label>
+    <label class="field"><span>Min bought</span><input type="number" min="0" step="50" data-f="bought" data-k="min"></label>
+    <label class="field"><span>Full red at</span><input type="number" min="100" step="1000" data-f="bought" data-k="maxRef"></label>
+  </section>
+
+  <section>
+    <h2>Sales estimate</h2>
+    <label class="sw"><span>Show revenue chip</span><input type="checkbox" data-f="sales" data-k="enabled"><i></i></label>
+    <label class="field"><span>Review rate %</span><input type="number" min="0.1" max="20" step="0.5" data-f="sales" data-k="reviewRate"></label>
+    <label class="field"><span>Listing age (months)</span><input type="number" min="1" max="120" step="1" data-f="sales" data-k="ageMonths"></label>
+    <label class="sw"><span>Show opportunity score</span><input type="checkbox" data-f="score" data-k="enabled"><i></i></label>
+    <p class="hint">Uses Amazon's "bought in past month" first, then ratings gained since you first saw the product (after 7 days), else ratings ÷ review rate ÷ age.</p>
+  </section>
+
+  <section>
+    <h2>Seller competition</h2>
+    <label class="sw"><span>Show seller chip</span><input type="checkbox" data-f="sellers" data-k="enabled"><i></i></label>
+    <label class="sw"><span>Auto-check all <em>(slower)</em></span><input type="checkbox" data-f="sellers" data-k="autoCheck"><i></i></label>
+  </section>
+
+  <section>
+    <h2>Sponsored results</h2>
+    <div class="seg">
+      <label><input type="radio" name="sp" value="off" data-f="sponsored" data-k="mode"><span>Show</span></label>
+      <label><input type="radio" name="sp" value="highlight" data-f="sponsored" data-k="mode"><span>Dim</span></label>
+      <label><input type="radio" name="sp" value="hide" data-f="sponsored" data-k="mode"><span>Hide</span></label>
+    </div>
+  </section>
+
+  <script src="../src/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

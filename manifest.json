@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Amazon Research Helper",
+  "version": "1.0.0",
+  "description": "Highlights products by 'bought in past month' and hides or marks sponsored results.",
+  "permissions": ["storage", "unlimitedStorage"],
+  "background": { "service_worker": "src/background.js" },
+  "action": { "default_popup": "popup/popup.html", "default_title": "Amazon Research Helper" },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.amazon.in/*",
+        "*://*.amazon.com/*",
+        "*://*.amazon.co.uk/*",
+        "*://*.amazon.ca/*",
+        "*://*.amazon.com.au/*",
+        "*://*.amazon.de/*",
+        "*://*.amazon.fr/*",
+        "*://*.amazon.it/*",
+        "*://*.amazon.es/*",
+        "*://*.amazon.ae/*",
+        "*://*.amazon.sa/*",
+        "*://*.amazon.co.jp/*"
+      ],
+      "js": [
+        "src/defaults.js",
+        "src/core.js",
+        "src/details.js",
+        "src/features/bought.js",
+        "src/features/sales.js",
+        "src/features/sponsored.js",
+        "src/features/sellers.js",
+        "src/features/returns.js",
+        "src/features/score.js",
+        "src/fees.js",
+        "src/modal.js",
+        "src/toolbar.js",
+        "src/content.js"
+      ],
+      "css": ["src/styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
